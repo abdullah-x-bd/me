@@ -18,6 +18,15 @@
 <script src="./script.js?v=theme-20261115" defer></script>
 <script src="./site-visual.js?v=theme-20261115" defer></script>
 <script src="./emergence.js?v=attention-calm-20261115" defer></script>
+<style>
+.ax-analytics-choice[hidden]{display:none!important}
+.ax-analytics-choice{position:fixed;z-index:1000;bottom:16px;right:16px;width:min(380px,calc(100% - 32px));box-sizing:border-box;padding:16px;border:1px solid #8886;border-radius:8px;background:#f7f7f4;color:#242724;box-shadow:0 6px 24px #0002;font:14px/1.5 "Instrument Sans",sans-serif}
+html[data-theme="dark"] .ax-analytics-choice{background:#202522;color:#e6e8e4}
+.ax-analytics-choice p{margin:0 0 10px}
+.ax-analytics-choice button,.ax-analytics-settings{font:inherit;color:inherit;cursor:pointer}
+.ax-analytics-choice button{padding:5px 12px;border:1px solid #8888;background:transparent;border-radius:4px;margin:4px 8px 0 0}
+.ax-analytics-settings{border:0;padding:0;background:none;text-decoration:underline;text-underline-offset:3px}
+</style>
 </head>
 <body>
 <div class="ambient-stage" aria-hidden="true"><canvas id="ambient-field"></canvas></div>
@@ -323,5 +332,53 @@
 </div>
 </div></section>
 </main>
-<footer class="footer"><span>© <span id="year">2026</span> Abdullah X</span><a href="#top">Back to top ↑</a></footer>
-</div></body></html>
+<footer class="footer"><span>© <span id="year">2026</span> Abdullah X</span><a href="#top">Back to top ↑</a><button class="ax-analytics-settings" id="analytics-settings" type="button">Privacy settings</button></footer>
+</div><aside id="analytics-choice" class="ax-analytics-choice" aria-label="Website analytics preferences" hidden>
+<p><strong>Website analytics</strong></p>
+<p>With your permission, Microsoft Clarity records website interactions, including clicks, scrolling and session replay, to help improve this site. No advertising consent is requested. You can change your choice at any time. <a href="https://privacy.microsoft.com/en-us/privacystatement" target="_blank" rel="noopener noreferrer">Microsoft privacy statement</a>.</p>
+<button type="button" id="analytics-allow">Allow analytics</button><button type="button" id="analytics-decline">Decline</button>
+</aside>
+<script>
+(function(){
+  "use strict";
+  var key="ax-analytics-consent-v1", choice=null, loaded=false;
+  var panel=document.getElementById("analytics-choice");
+  try{choice=localStorage.getItem(key)}catch(e){}
+  function start(){
+    if(loaded)return;
+    loaded=true;
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window,document,"clarity","script","zqhul364q7");
+    window.clarity("consentv2",{ad_Storage:"denied",analytics_Storage:"granted"});
+  }
+  function choose(value){
+    choice=value;
+    try{localStorage.setItem(key,value)}catch(e){}
+    panel.hidden=true;
+    if(value==="granted"){start()}
+    else if(loaded){
+      window.clarity("consentv2",{ad_Storage:"denied",analytics_Storage:"denied"});
+      window.location.reload();
+    }
+  }
+  document.getElementById("analytics-allow").addEventListener("click",function(){choose("granted")});
+  document.getElementById("analytics-decline").addEventListener("click",function(){choose("denied")});
+  document.getElementById("analytics-settings").addEventListener("click",function(){panel.hidden=!panel.hidden;if(!panel.hidden)document.getElementById("analytics-allow").focus()});
+  if(choice==="granted")start();
+  else if(choice!=="denied")panel.hidden=false;
+  document.addEventListener("click",function(e){
+    if(choice!=="granted"||!loaded||!window.clarity)return;
+    var a=e.target.closest("a");
+    if(!a)return;
+    if(a.hasAttribute("download"))window.clarity("event","cv_download_click");
+    else if(a.protocol==="mailto:")window.clarity("event","contact_email_click");
+    else if(a.closest(".publication"))window.clarity("event","publication_link_click");
+    else if(a.hostname==="github.com")window.clarity("event","github_link_click");
+    else if(a.hostname==="projectawareai.org")window.clarity("event","aware_link_click");
+  });
+})();
+</script>
+</body></html>
