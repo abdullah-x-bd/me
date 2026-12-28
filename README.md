@@ -29,7 +29,9 @@ The relationship model is illustrative and deterministic; the piece does not run
 ## Content
 
 - Seven selected publications, with expandable source lists and transparent source classifications
-- Eight documented external references, each classified by source type
+- 16 distinct works cite 3 papers as of 28 December 2026. The totals count each citing work once across versions, including preprints, reports, theses and conference contributions.
+- 10 research uses, 8 selected coverage items and one archived citation are shown separately and excluded from the totals.
+- The figures are manually reviewed. When updating `index.html`, reconcile the two summary figures with the current “Citing research” lists and update the review date.
 - Sixteen carefully selected open-source projects in a four-column editorial grid (two columns on tablets, one on mobile)
 - Eight selected speaking, broadcast, guest-lecture and convening engagements. Diplomatic and government consultations remain in the CV only.
 - Downloadable four-page master CV (`Abdullah_X_Master_CV_2026.pdf`), preserving the original October 24 master layout and content, with the November 2026 Arcadia Impact Research Associate appointment and October 30 NLU Delhi panel added. The legacy `Abdullah_X_CV_2026.pdf` path resolves to the same master PDF.
